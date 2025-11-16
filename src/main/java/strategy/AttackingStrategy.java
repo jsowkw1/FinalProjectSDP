@@ -6,7 +6,6 @@ import model.Team;
 public class AttackingStrategy implements Strategy {
     @Override
     public void apply(Team team) {
-        // naive example: slightly boost forwards' skill
         team.setStrategyName(name());
         for (Player p : team.getPlayers()) {
             if ("Forward".equalsIgnoreCase(p.getPosition())) {

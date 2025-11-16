@@ -15,13 +15,10 @@ public class Main {
         FootballSystem system = new FootballSystem();
         ForwardFactory ff = new ForwardFactory();
 
-        // Создаём игроков
+        // BEKNAZAR
         Player lewandowski = ff.createPlayer("Lewandowski", 78);
         Player ansar = ff.createPlayer("Ansar", 70);
-        Player mbappe = ff.createPlayer("Mbappe", 72);
-        Player miras = ff.createPlayer("Miras", 74);
 
-        // Создаём команды через Builder
         Team barcelona = new TeamBuilder()
                 .setName("Barcelona")
                 .setCoach("Beknazar")
@@ -30,6 +27,10 @@ public class Main {
                 .addPlayer(ansar)
                 .setStrategyName("Attacking")
                 .build();
+
+        //  MUKHAMMEDZHAN
+        Player mbappe = ff.createPlayer("Mbappe", 72);
+        Player miras = ff.createPlayer("Miras", 74);
 
         Team realMadrid = new TeamBuilder()
                 .setName("Real Madrid")
@@ -40,19 +41,18 @@ public class Main {
                 .setStrategyName("Attacking")
                 .build();
 
-        // Назначаем стратегии
+        // Beknazar
         system.applyStrategy(barcelona, new AttackingStrategy());
+        // Mukhammedzhan
         system.applyStrategy(realMadrid, new DefensiveStrategy());
 
-        // Усиливаем игрока через Decorator
+        // Beknazar
         lewandowski = new StaminaBoost(lewandowski);
         barcelona.getPlayers().set(0, lewandowski);
 
-        // Выводим информацию
         System.out.println(barcelona.summary());
         System.out.println(realMadrid.summary());
 
-        // Играем матч
         system.playMatch(barcelona, realMadrid);
 
         system.printLeagueTable();
