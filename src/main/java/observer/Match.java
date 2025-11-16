@@ -31,14 +31,13 @@ public class Match implements Subject {
     }
 
     public void play() {
-        // VERY simple deterministic-ish simulation using average skills
+
         int homeSkill = avgSkill(home);
         int awaySkill = avgSkill(away);
         Random r = new Random();
-        // goals influenced by relative skill and chance
+
         homeGoals = Math.max(0, (homeSkill - awaySkill) / 10 + r.nextInt(3));
         awayGoals = Math.max(0, (awaySkill - homeSkill) / 10 + r.nextInt(3));
-        // notify observers
         notifyObservers();
     }
 
